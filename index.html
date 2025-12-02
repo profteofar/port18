@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portugal: D. João V e Marquês de Pombal</title>
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f4f1ea;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 10px;
+        }
+
+        h1, h2 { color: #8b0000; }
+        
+        button {
+            background-color: #b8860b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+            font-family: 'Georgia', serif;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        button:hover { background-color: #DAA520; transform: scale(1.05); }
+
+        /* Estilo para botão selecionado (Multi-escolha) */
+        .botao-opcao.selecionado {
+            background-color: #8b0000 !important;
+            color: white !important;
+            border: 2px solid #333 !important;
+            transform: scale(1.02);
+        }
+
+        .ecra {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+            border-radius: 10px;
+            border: 5px double #d4af37;
+        }
+        
+        .visivel { display: block; animation: fadeIn 0.8s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- BARRA DE PROGRESSO --- */
+        #barra-progresso-container {
+            width: 100%; background-color: #ddd; border-radius: 10px;
+            margin-bottom: 20px; height: 15px; display: none;
+        }
+        #barra-progresso {
+            height: 100%; background-color: #b8860b; border-radius: 10px;
+            width: 0%; transition: width 0.5s;
+        }
+
+        /* --- QUIZ E DRAG & DROP --- */
+        .opcoes-container { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .botao-opcao { 
+            background-color: #fff8dc; color: #333; border: 1px solid #b8860b; 
+            text-align: left; padding: 15px; font-size: 1em; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .botao-opcao:hover { background-color: #ffe4b5; }
+        
+        .zonas-destino { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px;}
+        .zona {
+            width: 30%; min-width: 100px; height: 120px;
+            border: 2px dashed #8b0000; background-color: #fff8dc;
+            border-radius: 8px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; font-size: 0.9em;
+            padding: 5px;
+        }
+        .carta {
+            background: #ffd700; padding: 15px; width: 200px; margin: 0 auto;
+            border: 2px solid #b8860b; cursor: grab; font-weight: bold;
+            box-shadow: 3px 3px 5px rgba(0,0,0,0.2); user-select: none;
+            z-index: 10;
+        }
+
+        /* --- MODAL DE FEEDBACK --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-conteudo {
+            background: #fff; padding: 30px; border-radius: 10px; max-width: 500px; width: 90%;
+            border: 4px solid #b8860b; text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .modal-titulo { font-size: 1.5em; font-weight: bold; margin-bottom: 10px; }
+        .modal-texto { font-size: 1.1em; margin-bottom: 20px; line-height: 1.4; }
+        .texto-correto { color: #2e7d32; }
+        .texto-errado { color: #c62828; }
+
+        /* --- FASE 2: TERRAMOTO E POMBAL --- */
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .tremor {
+            animation: shake 0.5s infinite;
+            background-color: #ffecec !important; border-color: #ff4500 !important;
+        }
+        
+        #ecra-fase2 {
+            background-image: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Ruinas_de_Lisboa_-_1755.jpg/640px-Ruinas_de_Lisboa_-_1755.jpg');
+            background-size: cover; background-position: center;
+        }
+
+        #barra-tempo-container {
+            width: 100%; background-color: #333; height: 12px;
+            margin-bottom: 20px; border-radius: 5px; display: block; border: 1px solid #000;
+        }
+        #barra-tempo { height: 100%; background-color: #ff4500; width: 100%; transition: width 1s linear; }
+
+        /* --- FASE 3: ESTILO --- */
+        #ecra-fase3 h2 { color: #2E4053; }
+        #ecra-fase3 { border-color: #2E4053; }
+
+        /* --- TABELA DE REVISÃO E IMPRESSÃO --- */
+        #area-revisao {
+            display: none; text-align: left; margin-top: 30px;
+            max-height: 400px; overflow-y: auto; border: 1px solid #ccc;
+        }
+        .tabela-revisao { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        .tabela-revisao th, .tabela-revisao td { border: 1px solid #ddd; padding: 8px; }
+        .tabela-revisao th { background-color: #b8860b; color: white; }
+        .linha-certa { background-color: #e8f5e9; }
+        .linha-errada { background-color: #ffebee; }
+
+        /* Estilos de Impressão */
+        @media print {
+            body { background-color: white; color: black; }
+            #barra-progresso-container, button { display: none !important; }
+            #ecra-certificado { border: 5px solid black; box-shadow: none; display: block !important; }
+            .ecra { box-shadow: none; border: none; }
+            #area-revisao { display: block !important; max-height: none; overflow: visible; }
+            /* Esconde tudo o resto */
+            #ecra-inicio, #ecra-fase1, #ecra-fase2, #ecra-fase3, .modal-overlay { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MODAL DE FEEDBACK -->
+    <div id="modal-feedback" class="modal-overlay">
+        <div class="modal-conteudo">
+            <h2 id="modal-titulo" class="modal-titulo"></h2>
+            <div id="modal-mensagem" class="modal-texto"></div>
+            <div style="font-style: italic; color: #555; margin-bottom: 20px; font-size: 0.9em;" id="modal-explicacao"></div>
+            <button onclick="fecharModalFeedback()">Continuar ➡</button>
+        </div>
+    </div>
+
+    <!-- BARRA DE PROGRESSO GLOBAL -->
+    <div id="barra-progresso-container">
+        <div id="barra-progresso"></div>
+    </div>
+
+    <!-- ECRÃ 1: INÍCIO -->
+    <div id="ecra-inicio" class="ecra visivel">
+        <h1>Portugal no Século XVIII</h1>
+        <h2>👑 Absolutismo, Terramoto e Reformas 🔨</h2>
+        <p>Prepara-te para uma viagem completa!</p>
+        <ul style="text-align: left; display: inline-block;">
+            <li><strong>Parte 1:</strong> O Esplendor de D. João V</li>
+            <li><strong>Parte 2:</strong> O Terramoto de 1755</li>
+            <li><strong>Parte 3:</strong> A Nova Lisboa e as Reformas de Pombal</li>
+        </ul>
+        
+        <div style="margin-top: 20px; padding: 20px; background: #fff8dc; border-radius: 10px;">
+            <label>Nome do Aluno:</label><br>
+            <input type="text" id="nome-aluno" placeholder="Escreve o teu nome..." style="padding:10px; width: 70%; text-align:center; margin-top:5px;">
+            <br>
+            <button onclick="iniciarJogo()">Iniciar Aventura</button>
+        </div>
+    </div>
+
+    <!-- ECRÃ 2: FASE 1 (D. JOÃO V) -->
+    <div id="ecra-fase1" class="ecra">
+        <div style="display:flex; justify-content:space-between; border-bottom:1px solid #ccc;">
+            <span>Fase 1: O Absolutismo</span>
+            <span>Pontos: <strong class="pontos-display" style="color:#8b0000;">0</strong></span>
+        </div>
+        <h2 id="f1-titulo">Título</h2>
+        <p id="f1-instrucao" style="font-style: italic;">Instrução</p>
+        <div id="f1-conteudo"></div>
+    </div>
+
+    <!-- ECRÃ 3: FASE 2 (TERRAMOTO) -->
+    <div id="ecra-fase2" class="ecra">
+        <div style="display:flex; justify-content:space-between; background: rgba(255,255,255,0.8); padding: 5px; border-radius: 5px;">
+            <span id="label-fase2">🔥 MODO CRISE 🔥</span>
+            <span>Pontos: <strong class="pontos-display">0</strong></span>
+        </div>
+
+        <div style="margin-top: 10px;">Tempo para Decidir:</div>
+        <div id="barra-tempo-container"><div id="barra-tempo"></div></div>
+
+        <h2 id="f2-titulo" style="text-shadow: 1px 1px 2px white;">Título</h2>
+        <p id="f2-texto" style="font-size: 1.2em; font-weight: bold; background: rgba(255,255,255,0.95); padding: 15px; border-radius: 5px;">
+            Texto da situação...
+        </p>
+
+        <div id="f2-opcoes"></div>
+    </div>
+
+    <!-- ECRÃ 4: FASE 3 (RECONSTRUÇÃO E REFORMAS) -->
+    <div id="ecra-fase3" class="ecra">
+        <div style="display:flex; justify-content:space-between; border-bottom:1px solid #ccc;">
+            <span>Fase 3: A Governação Pombalina</span>
+            <span>Pontos: <strong class="pontos-display" style="color:#2E4053;">0</strong></span>
+        </div>
+        <h2 id="f3-titulo">Título</h2>
+        <p id="f3-instrucao" style="font-style: italic;">Instrução</p>
+        <div id="f3-conteudo"></div>
+    </div>
+
+    <!-- ECRÃ 5: CERTIFICADO FINAL -->
+    <div id="ecra-certificado" class="ecra">
+        <div style="border: 10px double #b8860b; padding: 20px; background: #fff;">
+            <h2>📜 Certificado de História 📜</h2>
+            <p>Certifica-se que</p>
+            <h1 id="cert-nome" style="border-bottom: 2px solid #b8860b; display: inline-block; color:#333;">Aluno</h1>
+            <p>Concluiu a sequência didática sobre o Século XVIII.</p>
+            
+            <div style="display: flex; justify-content: space-around; background: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                <div>
+                    <div style="font-size: 0.9em; color: #666;">Pontuação</div>
+                    <div id="cert-pontos" style="font-size: 1.5em; font-weight: bold; color: #b8860b;">0</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.9em; color: #666;">Percentagem Global</div>
+                    <div id="cert-percentagem" style="font-size: 1.5em; font-weight: bold; color: #333;">0%</div>
+                </div>
+            </div>
+
+            <h3 id="cert-classificacao" style="background-color: #b8860b; color: white; padding: 10px; border-radius: 5px;">CLASSIFICAÇÃO: </h3>
+            
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 30px;">
+                <button onclick="verRevisao()">🔍 Ver Relatório Detalhado</button>
+                <button onclick="window.print()">🖨️ Imprimir Certificado</button>
+                <button onclick="location.reload()">🔄 Jogar Novamente</button>
+            </div>
+
+            <!-- TABELA DE REVISÃO -->
+            <div id="area-revisao">
+                <h3>Relatório de Respostas</h3>
+                <table class="tabela-revisao">
+                    <thead>
+                        <tr>
+                            <th>Pergunta / Tema</th>
+                            <th>A tua Resposta</th>
+                            <th>Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-corpo"></tbody>
+                </table>
+                <button onclick="fecharRevisao()" style="background:#555; font-size:0.8em;">Esconder Relatório</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================
+           DADOS: FASE 1 (D. JOÃO V)
+           ========================================= */
+        const niveisFase1 = [
+            { 
+                tipo: "drag", titulo: "1. Sociedade", instrucao: "Arrasta para o grupo correto.", 
+                dados: { texto: "Reza pela salvação.", correto: "clero", zonas: ["clero","nobreza","povo"] },
+                explicacao: "O Clero era o grupo responsável pela religião, ensino e assistência."
+            },
+            { 
+                tipo: "quiz", titulo: "2. O Rei", instrucao: "Como era conhecido D. João V?", 
+                pergunta: "D. João V, o...", opcoes: ["Desejado", "Magnânimo", "Conquistador"], correta: 1,
+                explicacao: "Chamavam-lhe 'O Magnânimo' pela sua generosidade e riqueza vinda do ouro."
+            },
+            { 
+                tipo: "quiz", titulo: "3. Ouro", instrucao: "De onde vinha o ouro?", 
+                pergunta: "Principal origem do ouro:", opcoes: ["Índia", "Brasil", "África"], correta: 1,
+                explicacao: "No século XVIII, foram descobertas grandes minas de ouro no Brasil."
+            },
+            { 
+                tipo: "quiz", titulo: "4. Impostos", instrucao: "O imposto real sobre o ouro.", 
+                pergunta: "Nome do imposto:", opcoes: ["O Quinto", "A Dízima", "A Derrama"], correta: 0,
+                explicacao: "'O Quinto' significava que 20% (a quinta parte) de todo o ouro ia para o Rei."
+            },
+            { 
+                tipo: "drag", titulo: "5. Povo", instrucao: "Arrasta para o grupo correto.", 
+                dados: { texto: "Paga impostos e trabalha.", correto: "povo", zonas: ["clero","nobreza","povo"] },
+                explicacao: "O Povo (Terceiro Estado) trabalhava e pagava a maioria dos impostos."
+            },
+            { 
+                tipo: "quiz", titulo: "6. Mafra", instrucao: "Porque foi construído o Convento?", 
+                pergunta: "Promessa por ter...", opcoes: ["Ganho a guerra", "Um filho herdeiro", "Descoberto ouro"], correta: 1,
+                explicacao: "D. João V prometeu construir o convento se tivesse um filho legítimo."
+            },
+            { 
+                tipo: "quiz", titulo: "7. Barroco", instrucao: "Característica do Barroco.", 
+                pergunta: "O estilo barroco tem:", opcoes: ["Linhas retas e simples", "Talha dourada e curvas", "Pouca decoração"], correta: 1,
+                explicacao: "O Barroco português caracteriza-se pela talha dourada, azulejos e movimento."
+            },
+            { 
+                tipo: "drag", titulo: "8. Nobreza", instrucao: "Arrasta para o grupo correto.", 
+                dados: { texto: "Vive na corte com luxo.", correto: "nobreza", zonas: ["clero","nobreza","povo"] },
+                explicacao: "A Nobreza vivia na corte, ocupava cargos importantes e imitava a moda francesa."
+            },
+            { 
+                tipo: "quiz", titulo: "9. Inquisição", instrucao: "Cerimónia de condenação.", 
+                pergunta: "Nome da cerimónia pública:", opcoes: ["Auto de Fé", "Procissão", "Cortejo"], correta: 0,
+                explicacao: "Os Autos de Fé eram cerimónias públicas onde os condenados ouviam a sentença."
+            },
+            { 
+                tipo: "quiz", titulo: "10. Crise", instrucao: "No fim do reinado de D. João V...", 
+                pergunta: "O dinheiro era gasto em:", opcoes: ["Agricultura", "Fábricas", "Produtos estrangeiros"], correta: 2,
+                explicacao: "Portugal comprava quase tudo (roupas, luxos) a Inglaterra, gastando o ouro."
+            },
+            {
+                tipo: "quiz-multi", titulo: "11. Absolutismo", instrucao: "Seleciona as características da Monarquia Absoluta:",
+                pergunta: "Na Monarquia Absoluta:",
+                opcoes: ["O poder vem de Deus", "O poder é dividido", "O Rei concentra todos os poderes", "O povo vota"],
+                corretas: [0, 2],
+                explicacao: "No Absolutismo, o poder é de origem divina e o Rei concentra os poderes legislativo, executivo e judicial."
+            },
+            {
+                tipo: "quiz", titulo: "12. As Cortes", instrucao: "O que eram as Cortes?",
+                pergunta: "As Cortes eram:",
+                opcoes: ["Reuniões do Rei com os Três Estados", "Festas no Palácio", "Julgamentos da Inquisição"],
+                correta: 0,
+                explicacao: "As Cortes eram assembleias com representantes do Clero, Nobreza e Povo. No Absolutismo deixaram de ser reunidas."
+            }
+        ];
+
+        /* =========================================
+           DADOS: FASE 2 (TERRAMOTO DE 1755)
+           ========================================= */
+        const niveisFase2 = [
+            {
+                tipo: "decisao", titulo: "13. O Abalo",
+                texto: "1 de Novembro de 1755, 9h40. A terra treme violentamente! O que fazes?",
+                opcoes: [
+                    { txt: "Ficar em casa a proteger os bens.", correta: false },
+                    { txt: "Fugir para o Terreiro do Paço (zona aberta).", correta: true }
+                ],
+                tempo: 10, tremor: true,
+                explicacao: "Durante um sismo, deves procurar zonas abertas longe de edifícios que podem ruir."
+            },
+            {
+                tipo: "decisao", titulo: "14. Fogo e Tsunami",
+                texto: "O sismo parou, mas as ondas gigantes aproximam-se e há fogo! Para onde vais?",
+                opcoes: [
+                    { txt: "Subir para as colinas altas de Lisboa.", correta: true },
+                    { txt: "Ir para a beira-rio ver o mar recuar.", correta: false }
+                ],
+                tempo: 10, tremor: true,
+                explicacao: "Para fugir a um Tsunami (Maremoto), deves ir imediatamente para zonas altas."
+            },
+            {
+                tipo: "decisao", titulo: "15. A Ordem",
+                texto: "O Rei pergunta o que fazer com tanta destruição. Qual é a tua resposta célebre?",
+                opcoes: [
+                    { txt: "Fugir para o Porto imediatamente.", correta: false },
+                    { txt: "Enterrar os mortos e cuidar dos vivos.", correta: true }
+                ],
+                tempo: 12, tremor: true,
+                explicacao: "Esta frase histórica marcou o início da ação pragmática do Marquês de Pombal."
+            },
+            {
+                tipo: "decisao", titulo: "16. Acomodação Real",
+                texto: "D. José I sobreviveu mas tem medo de pedra. Onde vai morar?",
+                opcoes: [
+                    { txt: "Na Real Barraca (madeira) na Ajuda.", correta: true },
+                    { txt: "Volta para o Paço da Ribeira (ruínas).", correta: false }
+                ],
+                tempo: 12, tremor: true,
+                explicacao: "O Rei ficou traumatizado e viveu num palácio de madeira e tecido (Real Barraca)."
+            }
+        ];
+
+        /* =========================================
+           DADOS: FASE 3 (NOVA LISBOA E REFORMAS)
+           ========================================= */
+        const niveisFase3 = [
+            /* --- Parte A: Reconstrução (Lisboa Pombalina PDF) --- */
+            {
+                tipo: "quiz-multi", titulo: "17. A Reconstrução", instrucao: "Seleciona os arquitetos responsáveis pela nova Lisboa:",
+                pergunta: "A equipa de engenheiros e arquitetos foi liderada por:",
+                opcoes: ["Manuel da Maia", "Nicolau Nasoni", "Eugénio dos Santos", "Carlos Mardel"],
+                corretas: [0, 2, 3],
+                explicacao: "Manuel da Maia, Eugénio dos Santos e Carlos Mardel foram fundamentais no plano da Baixa."
+            },
+            {
+                tipo: "quiz-multi", titulo: "18. A Nova Baixa", instrucao: "Quais as características da Lisboa Pombalina?",
+                pergunta: "Seleciona as opções verdadeiras:",
+                opcoes: ["Ruas largas e geométricas", "Ruas estreitas e curvas", "Sistema de Esgotos", "Prédios da mesma altura"],
+                corretas: [0, 2, 3],
+                explicacao: "A nova cidade era moderna: geométrica (grelha), higiénica (esgotos) e uniforme."
+            },
+            { 
+                tipo: "drag", titulo: "19. Gaiola Pombalina", instrucao: "Arrasta a explicação correta.", 
+                dados: { texto: "Estrutura de madeira anti-sísmica.", correto: "Inovação", zonas: ["Inovação", "Decoração"] },
+                explicacao: "A 'Gaiola' era uma estrutura flexível dentro das paredes para resistir a futuros terramotos."
+            },
+            {
+                tipo: "quiz", titulo: "20. A Estátua Real", instrucao: "No centro da Praça do Comércio está...",
+                pergunta: "A estátua equestre de:",
+                opcoes: ["D. João V", "D. José I", "Marquês de Pombal"],
+                correta: 1,
+                explicacao: "A estátua de D. José I, esculpida por Machado de Castro, simboliza o poder real."
+            },
+            /* --- Parte B: Reformas (Ação Governativa PDF) --- */
+            {
+                tipo: "drag", titulo: "21. Reformas Económicas", instrucao: "Associa a medida ao seu objetivo.",
+                dados: { texto: "Companhia das Vinhas do Alto Douro", correto: "Economia", zonas: ["Economia", "Ensino", "Sociedade"] },
+                explicacao: "Pombal criou companhias monopolistas (como a do Vinho do Porto) para controlar o comércio."
+            },
+            {
+                tipo: "quiz", titulo: "22. Indústria", instrucao: "Para diminuir as importações...",
+                pergunta: "O Marquês fomentou:",
+                opcoes: ["A compra de roupa inglesa", "As Manufaturas (fábricas)", "O artesanato local"],
+                correta: 1,
+                explicacao: "Criou fábricas de vidro, seda e cerâmica para Portugal deixar de depender de Inglaterra."
+            },
+            {
+                tipo: "drag", titulo: "23. Ensino", instrucao: "Uma reforma na educação.",
+                dados: { texto: "Aula do Comércio", correto: "Ensino", zonas: ["Economia", "Ensino", "Sociedade"] },
+                explicacao: "A Aula do Comércio foi criada para dar formação técnica aos filhos dos comerciantes."
+            },
+            {
+                tipo: "quiz", titulo: "24. Sociedade", instrucao: "Uma medida de igualdade social.",
+                pergunta: "O Marquês acabou com a distinção entre:",
+                opcoes: ["Ricos e Pobres", "Cristãos-novos e Cristãos-velhos", "Nobreza e Clero"],
+                correta: 1,
+                explicacao: "Proibiu a perseguição aos cristãos-novos (descendentes de judeus), promovendo a igualdade perante a lei."
+            },
+            {
+                tipo: "quiz", titulo: "25. Escravatura", instrucao: "Decisão humanitária importante.",
+                pergunta: "Em 1761, Pombal aboliu a escravatura em:",
+                opcoes: ["Todo o Império", "No Brasil", "No Reino (Portugal Continental)"],
+                correta: 2,
+                explicacao: "A escravatura foi proibida no Reino para acabar com a mão-de-obra escrava em casa, embora continuasse nas colónias."
+            },
+            {
+                tipo: "quiz", titulo: "26. O Poder", instrucao: "Controlo da Nobreza.",
+                pergunta: "Após o atentado ao Rei, a família Távora foi:",
+                opcoes: ["Perdoada", "Executada publicamente", "Exilada"],
+                correta: 1,
+                explicacao: "O Processo dos Távora serviu para mostrar que ninguém estava acima da lei do Rei (Absolutismo)."
+            }
+        ];
+
+        /* =========================================
+           MOTOR DE JOGO
+           ========================================= */
+        let estado = {
+            nome: "",
+            pontos: 0,
+            nivelAtualF1: 0,
+            nivelAtualF2: 0,
+            nivelAtualF3: 0,
+            historico: [],
+            modalAberto: false,
+            opcoesSelecionadasMulti: new Set()
+        };
+
+        let temporizador;
+        let funcaoCallbackModal = null; 
+
+        function iniciarJogo() {
+            const nome = document.getElementById("nome-aluno").value;
+            if(!nome) { alert("Escreve o teu nome!"); return; }
+            estado.nome = nome;
+            
+            document.getElementById("barra-progresso-container").style.display = "block";
+            mudarEcra("ecra-inicio", "ecra-fase1");
+            carregarFase1();
+        }
+
+        function atualizarBarraProgresso() {
+            const totalNiveis = niveisFase1.length + niveisFase2.length + niveisFase3.length;
+            const atuais = estado.nivelAtualF1 + estado.nivelAtualF2 + estado.nivelAtualF3;
+            const p = (atuais / totalNiveis) * 100;
+            document.getElementById("barra-progresso").style.width = p + "%";
+        }
+
+        // --- SISTEMA DE MODAL DE FEEDBACK ---
+        function mostrarFeedback(titulo, mensagem, isCorreto, explicacao, callback) {
+            estado.modalAberto = true;
+            const modal = document.getElementById("modal-feedback");
+            const h2 = document.getElementById("modal-titulo");
+            const txt = document.getElementById("modal-mensagem");
+            const exp = document.getElementById("modal-explicacao");
+
+            h2.innerText = isCorreto ? "✅ Muito Bem!" : "❌ Atenção!";
+            h2.className = "modal-titulo " + (isCorreto ? "texto-correto" : "texto-errado");
+            
+            txt.innerHTML = `<strong>${titulo}</strong><br>${mensagem}`;
+            exp.innerHTML = "💡 <strong>Sabias que?</strong><br>" + explicacao;
+
+            funcaoCallbackModal = callback;
+            modal.style.display = "flex";
+            
+            if(temporizador) clearInterval(temporizador);
+        }
+
+        function fecharModalFeedback() {
+            document.getElementById("modal-feedback").style.display = "none";
+            estado.modalAberto = false;
+            
+            const callbackExecutar = funcaoCallbackModal;
+            funcaoCallbackModal = null;
+
+            if (callbackExecutar) {
+                callbackExecutar();
+            }
+        }
+
+        // --- LÓGICA FASE 1 ---
+        function carregarFase1() {
+            if(estado.nivelAtualF1 >= niveisFase1.length) {
+                mostrarFeedback("Fase 1 Concluída", "Terminaste a época de D. João V. Prepara-te para o Terramoto!", true, "Lisboa era uma das cidades mais ricas, mas o desastre estava próximo...", iniciarFase2);
+                return;
+            }
+            const nivel = niveisFase1[estado.nivelAtualF1];
+            atualizarUI("f1", nivel);
+            atualizarBarraProgresso();
+
+            const container = document.getElementById("f1-conteudo");
+            container.innerHTML = "";
+            estado.opcoesSelecionadasMulti.clear();
+            
+            if(nivel.tipo === "quiz") renderQuiz(container, nivel, verificarF1);
+            else if(nivel.tipo === "quiz-multi") renderQuizMulti(container, nivel, verificarF1Multi);
+            else renderDragGenerico(container, nivel, verificarDragF1);
+        }
+
+        function verificarF1(idx, nivel) {
+            const acertou = idx === nivel.correta;
+            processarResposta(acertou, nivel.opcoes[idx], nivel.opcoes[nivel.correta], nivel, () => {
+                estado.nivelAtualF1++;
+                carregarFase1();
+            });
+        }
+
+        function verificarF1Multi(nivel) {
+            verificarMultiGenerico(nivel, () => {
+                estado.nivelAtualF1++;
+                carregarFase1();
+            });
+        }
+
+        function verificarDragF1(escolha, nivel) {
+            const acertou = escolha === nivel.dados.correto;
+            processarResposta(acertou, escolha, nivel.dados.correto, nivel, () => {
+                estado.nivelAtualF1++;
+                carregarFase1();
+            });
+        }
+
+        // --- LÓGICA FASE 2 ---
+        function iniciarFase2() {
+            mudarEcra("ecra-fase1", "ecra-fase2");
+            carregarFase2();
+        }
+
+        function carregarFase2() {
+            if(estado.nivelAtualF2 >= niveisFase2.length) {
+                mostrarFeedback("Sobreviveste ao Caos!", "Mas agora tens uma cidade para reconstruir e um país para modernizar.", true, "Vamos entrar na Era Pombalina.", iniciarFase3);
+                return;
+            }
+            const nivel = niveisFase2[estado.nivelAtualF2];
+            atualizarBarraProgresso();
+
+            // Visual Tremor
+            const ecra = document.getElementById("ecra-fase2");
+            const label = document.getElementById("label-fase2");
+            if(nivel.tremor) {
+                ecra.classList.add("tremor");
+                label.innerText = "🔥 SISMOS & FOGO 🔥";
+            } else {
+                ecra.classList.remove("tremor");
+                label.innerText = "🔨 DECISÕES REAIS 🔨";
+            }
+
+            document.getElementById("f2-titulo").innerText = nivel.titulo;
+            document.getElementById("f2-texto").innerText = nivel.texto;
+            document.querySelectorAll(".pontos-display").forEach(e => e.innerText = estado.pontos);
+
+            const divOpcoes = document.getElementById("f2-opcoes");
+            divOpcoes.innerHTML = "";
+            
+            nivel.opcoes.forEach(op => {
+                const btn = document.createElement("button");
+                btn.className = "botao-opcao";
+                btn.style.width = "100%";
+                btn.innerText = op.txt;
+                btn.onclick = () => verificarF2(op, nivel);
+                divOpcoes.appendChild(btn);
+            });
+
+            iniciarTimer(nivel.tempo, nivel);
+        }
+
+        function iniciarTimer(segundos, nivel) {
+            let restante = segundos;
+            const barra = document.getElementById("barra-tempo");
+            barra.style.width = "100%";
+            barra.style.backgroundColor = "#ff4500";
+            
+            if(temporizador) clearInterval(temporizador);
+            
+            temporizador = setInterval(() => {
+                if(estado.modalAberto) return; 
+
+                restante--;
+                const p = (restante / segundos) * 100;
+                barra.style.width = p + "%";
+                
+                if(restante <= 0) {
+                    clearInterval(temporizador);
+                    registarHistorico(nivel.titulo, "Tempo Esgotado", "Ação rápida", false);
+                    estado.pontos = Math.max(0, estado.pontos - 5);
+                    mostrarFeedback("O tempo acabou!", "Hesitar pode ser fatal.", false, nivel.explicacao, () => {
+                        estado.nivelAtualF2++;
+                        carregarFase2();
+                    });
+                }
+            }, 1000);
+        }
+
+        function verificarF2(opcaoEscolhida, nivel) {
+            clearInterval(temporizador);
+            const textoCorreto = nivel.opcoes.find(o => o.correta).txt;
+            processarResposta(opcaoEscolhida.correta, opcaoEscolhida.txt, textoCorreto, nivel, () => {
+                estado.nivelAtualF2++;
+                carregarFase2();
+            }, 5); // Penalidade menor na fase 2
+        }
+
+        // --- LÓGICA FASE 3 (NOVA) ---
+        function iniciarFase3() {
+            document.getElementById("ecra-fase2").classList.remove("tremor");
+            mudarEcra("ecra-fase2", "ecra-fase3");
+            carregarFase3();
+        }
+
+        function carregarFase3() {
+            if(estado.nivelAtualF3 >= niveisFase3.length) {
+                finalizarJogo();
+                return;
+            }
+            const nivel = niveisFase3[estado.nivelAtualF3];
+            atualizarUI("f3", nivel);
+            atualizarBarraProgresso();
+
+            const container = document.getElementById("f3-conteudo");
+            container.innerHTML = "";
+            estado.opcoesSelecionadasMulti.clear();
+
+            if(nivel.tipo === "quiz") renderQuiz(container, nivel, verificarF3);
+            else if(nivel.tipo === "quiz-multi") renderQuizMulti(container, nivel, verificarF3Multi);
+            else renderDragGenerico(container, nivel, verificarDragF3);
+        }
+
+        function verificarF3(idx, nivel) {
+            const acertou = idx === nivel.correta;
+            processarResposta(acertou, nivel.opcoes[idx], nivel.opcoes[nivel.correta], nivel, () => {
+                estado.nivelAtualF3++;
+                carregarFase3();
+            });
+        }
+
+        function verificarF3Multi(nivel) {
+            verificarMultiGenerico(nivel, () => {
+                estado.nivelAtualF3++;
+                carregarFase3();
+            });
+        }
+
+        function verificarDragF3(escolha, nivel) {
+            const acertou = escolha === nivel.dados.correto;
+            processarResposta(acertou, escolha, nivel.dados.correto, nivel, () => {
+                estado.nivelAtualF3++;
+                carregarFase3();
+            });
+        }
+
+        // --- FUNÇÕES GENÉRICAS DE RENDERIZAÇÃO ---
+        function atualizarUI(prefixo, nivel) {
+            document.getElementById(prefixo + "-titulo").innerText = nivel.titulo;
+            document.getElementById(prefixo + "-instrucao").innerText = nivel.instrucao;
+            document.querySelectorAll(".pontos-display").forEach(e => e.innerText = estado.pontos);
+        }
+
+        function renderQuiz(div, nivel, callbackVerificar) {
+            const opsDiv = document.createElement("div");
+            opsDiv.className = "opcoes-container";
+            const p = document.createElement("p");
+            p.innerText = nivel.pergunta;
+            p.style.fontWeight = "bold";
+            div.appendChild(p);
+
+            nivel.opcoes.forEach((t, i) => {
+                const btn = document.createElement("button");
+                btn.className = "botao-opcao";
+                btn.innerText = t;
+                btn.onclick = () => callbackVerificar(i, nivel);
+                opsDiv.appendChild(btn);
+            });
+            div.appendChild(opsDiv);
+        }
+
+        function renderQuizMulti(div, nivel, callbackVerificar) {
+            const opsDiv = document.createElement("div");
+            opsDiv.className = "opcoes-container";
+            const p = document.createElement("p");
+            p.innerText = nivel.pergunta;
+            p.style.fontWeight = "bold";
+            div.appendChild(p);
+
+            nivel.opcoes.forEach((t, i) => {
+                const btn = document.createElement("button");
+                btn.className = "botao-opcao";
+                btn.innerText = t;
+                btn.onclick = (e) => {
+                    const el = e.target;
+                    if(estado.opcoesSelecionadasMulti.has(i)) {
+                        estado.opcoesSelecionadasMulti.delete(i);
+                        el.classList.remove("selecionado");
+                    } else {
+                        estado.opcoesSelecionadasMulti.add(i);
+                        el.classList.add("selecionado");
+                    }
+                };
+                opsDiv.appendChild(btn);
+            });
+            
+            const btnConfirmar = document.createElement("button");
+            btnConfirmar.innerText = "Confirmar Respostas ✅";
+            btnConfirmar.style.backgroundColor = "#2e7d32";
+            btnConfirmar.style.marginTop = "20px";
+            btnConfirmar.onclick = () => callbackVerificar(nivel);
+            
+            div.appendChild(opsDiv);
+            div.appendChild(btnConfirmar);
+        }
+
+        function renderDragGenerico(div, nivel, callbackVerificar) {
+            const carta = document.createElement("div");
+            carta.className = "carta";
+            carta.innerText = nivel.dados.texto;
+            carta.draggable = true;
+            carta.ondragstart = (e) => e.dataTransfer.setData("text", "carta");
+
+            const zonaDiv = document.createElement("div");
+            zonaDiv.className = "zonas-destino";
+            
+            // Usa as zonas definidas no nível ou o padrão
+            const zonas = nivel.dados.zonas || ["Opção A", "Opção B"];
+            
+            zonas.forEach(g => {
+                const z = document.createElement("div");
+                z.className = "zona";
+                z.innerHTML = `<b>${g.toUpperCase()}</b>`;
+                z.ondragover = (e) => e.preventDefault();
+                z.ondrop = (e) => callbackVerificar(g, nivel);
+                zonaDiv.appendChild(z);
+            });
+            div.appendChild(carta);
+            div.appendChild(zonaDiv);
+        }
+
+        function verificarMultiGenerico(nivel, callbackNext) {
+            const selecionadas = Array.from(estado.opcoesSelecionadasMulti).sort();
+            const corretas = nivel.corretas.sort();
+            const acertou = JSON.stringify(selecionadas) === JSON.stringify(corretas);
+            
+            const textoCorretas = corretas.map(i => nivel.opcoes[i]).join(" & ");
+            const textoEscolhido = selecionadas.length > 0 ? selecionadas.map(i => nivel.opcoes[i]).join(" & ") : "Incompleto";
+
+            processarResposta(acertou, textoEscolhido, textoCorretas, nivel, callbackNext);
+        }
+
+        function processarResposta(acertou, respAluno, respCerta, nivel, callbackNext, penalidade = 0) {
+            registarHistorico(nivel.titulo, respAluno, respCerta, acertou);
+            
+            if(acertou) {
+                estado.pontos += 10;
+                mostrarFeedback("Correto!", "Excelente resposta.", true, nivel.explicacao, callbackNext);
+            } else {
+                if(penalidade > 0) estado.pontos = Math.max(0, estado.pontos - penalidade);
+                mostrarFeedback("Incorreto", `Resposta correta: <br><strong>${respCerta}</strong>`, false, nivel.explicacao, callbackNext);
+            }
+        }
+
+        // --- SISTEMA DE REVISÃO E FIM ---
+        function registarHistorico(perg, respAluno, respCerta, acertou) {
+            estado.historico.push({
+                pergunta: perg,
+                aluno: respAluno,
+                certa: respCerta,
+                resultado: acertou
+            });
+        }
+
+        function finalizarJogo() {
+            document.getElementById("barra-progresso-container").style.display = "none";
+            mudarEcra("ecra-fase3", "ecra-certificado");
+            
+            document.getElementById("cert-nome").innerText = estado.nome;
+            
+            // Total Pontos (Total Níveis x 10)
+            const totalQuestoes = niveisFase1.length + niveisFase2.length + niveisFase3.length;
+            const maxPontos = totalQuestoes * 10;
+            
+            document.getElementById("cert-pontos").innerText = estado.pontos + " / " + maxPontos;
+
+            let percentagem = Math.round((estado.pontos / maxPontos) * 100);
+            if(percentagem > 100) percentagem = 100; 
+            if(percentagem < 0) percentagem = 0;
+
+            document.getElementById("cert-percentagem").innerText = percentagem + "%";
+
+            // Escala Qualitativa
+            let classificacao = "";
+            let corClassificacao = "";
+
+            if (percentagem <= 49) {
+                classificacao = "INSUFICIENTE";
+                corClassificacao = "#c62828"; 
+            } else if (percentagem <= 69) {
+                classificacao = "SUFICIENTE";
+                corClassificacao = "#fbc02d"; 
+            } else if (percentagem <= 89) {
+                classificacao = "BOM";
+                corClassificacao = "#1565c0"; 
+            } else if (percentagem <= 99) {
+                classificacao = "MUITO BOM";
+                corClassificacao = "#2e7d32"; 
+            } else {
+                classificacao = "EXCELENTE";
+                corClassificacao = "#6a1b9a"; 
+            }
+
+            const elClass = document.getElementById("cert-classificacao");
+            elClass.innerText = "CLASSIFICAÇÃO: " + classificacao;
+            elClass.style.backgroundColor = corClassificacao;
+        }
+
+        function verRevisao() {
+            const area = document.getElementById("area-revisao");
+            const corpo = document.getElementById("tabela-corpo");
+            area.style.display = "block";
+            corpo.innerHTML = "";
+
+            estado.historico.forEach(item => {
+                const tr = document.createElement("tr");
+                tr.className = item.resultado ? "linha-certa" : "linha-errada";
+                tr.innerHTML = `
+                    <td>${item.pergunta}</td>
+                    <td>${item.aluno}</td>
+                    <td>${item.resultado ? "✅" : "❌"}</td>
+                `;
+                corpo.appendChild(tr);
+            });
+        }
+
+        function fecharRevisao() {
+            document.getElementById("area-revisao").style.display = "none";
+        }
+
+        function mudarEcra(origem, destino) {
+            document.getElementById(origem).classList.remove("visivel");
+            setTimeout(() => { document.getElementById(destino).classList.add("visivel"); }, 100);
+        }
+    </script>
+</body>
+</html>
